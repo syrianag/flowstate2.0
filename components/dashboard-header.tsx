@@ -1,10 +1,13 @@
 "use client"
 
-import { Bell, Search } from "lucide-react"
+import { Bell, Search, LogOut } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { useAuth } from "@/lib/auth-context"
 
 export function DashboardHeader() {
+  const { user, signOut } = useAuth()
+
   const today = new Date()
   const dateStr = today.toLocaleDateString("en-US", {
     weekday: "long",
@@ -12,11 +15,25 @@ export function DashboardHeader() {
     day: "numeric",
   })
 
+  const hour = today.getHours()
+  const greeting =
+    hour < 12 ? "Good Morning" : hour < 17 ? "Good Afternoon" : "Good Evening"
+
+  const initials = user
+    ? user.name
+        .split(" ")
+        .map((n) => n[0])
+        .join("")
+        .toUpperCase()
+        .slice(0, 2)
+    : "U"
+
   return (
     <header className="flex items-center justify-between border-b border-border bg-card px-6 py-3">
       <div>
         <h1 className="text-lg font-semibold text-foreground">
-          Good Morning
+          {greeting}
+          {user ? `, ${user.name.split(" ")[0]}` : ""}
         </h1>
         <p className="text-sm text-muted-foreground">{dateStr}</p>
       </div>
@@ -37,9 +54,19 @@ export function DashboardHeader() {
           <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-primary" />
           <span className="sr-only">Notifications</span>
         </Button>
-        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sm font-semibold text-accent-foreground">
-          U
+        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-xs font-semibold text-accent-foreground">
+          {initials}
         </div>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={signOut}
+          className="text-muted-foreground hover:text-foreground"
+          title="Sign out"
+        >
+          <LogOut className="h-4 w-4" />
+          <span className="sr-only">Sign out</span>
+        </Button>
       </div>
     </header>
   )
