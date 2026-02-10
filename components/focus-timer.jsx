@@ -5,14 +5,9 @@ import { Play, Pause, RotateCcw, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-interface FocusTimerProps {
-  activeTask?: { id: string; title: string; nextAction: string } | null
-  onSessionComplete: (minutes: number) => void
-}
-
 const PRESET_DURATIONS = [15, 25, 45, 60]
 
-export function FocusTimer({ activeTask, onSessionComplete }: FocusTimerProps) {
+export function FocusTimer({ activeTask, onSessionComplete }) {
   const [duration, setDuration] = useState(25)
   const [timeLeft, setTimeLeft] = useState(25 * 60)
   const [isRunning, setIsRunning] = useState(false)
@@ -54,7 +49,7 @@ export function FocusTimer({ activeTask, onSessionComplete }: FocusTimerProps) {
     setTimeLeft(duration * 60)
   }
 
-  const selectDuration = (mins: number) => {
+  const selectDuration = (mins) => {
     if (isRunning) return
     setDuration(mins)
     setTimeLeft(mins * 60)

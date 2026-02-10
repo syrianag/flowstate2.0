@@ -2,17 +2,7 @@
 
 import { cn } from "@/lib/utils"
 
-interface CapacityGaugeProps {
-  capacity: number
-  maxCapacity: number
-  usedCapacity: number
-}
-
-export function CapacityGauge({
-  capacity,
-  maxCapacity,
-  usedCapacity,
-}: CapacityGaugeProps) {
+export function CapacityGauge({ capacity, maxCapacity, usedCapacity }) {
   const percentage = Math.round((usedCapacity / maxCapacity) * 100)
   const remaining = maxCapacity - usedCapacity
   const isOverloaded = percentage > 85

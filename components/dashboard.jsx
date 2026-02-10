@@ -10,38 +10,28 @@ import { FocusTimer } from "@/components/focus-timer"
 import { AITaskShaper } from "@/components/ai-task-shaper"
 import { QuickStats } from "@/components/quick-stats"
 
-interface ActiveTask {
-  id: string
-  title: string
-  nextAction: string
-}
-
 export function Dashboard() {
   const [activeTab, setActiveTab] = useState("dashboard")
   const [showCheckin, setShowCheckin] = useState(true)
   const [energy, setEnergy] = useState(7)
-  const [focusTask, setFocusTask] = useState<ActiveTask | null>(null)
+  const [focusTask, setFocusTask] = useState(null)
   const [sessionsLogged, setSessionsLogged] = useState(0)
 
   const maxCapacity = Math.round(energy * 0.8 + 2)
   const usedCapacity = Math.round(sessionsLogged * 0.4 * 10) / 10
   const remainingCapacity = Math.max(0, maxCapacity - usedCapacity)
 
-  const handleCheckinComplete = (data: {
-    energy: number
-    sleep: string
-    mood: string
-  }) => {
+  const handleCheckinComplete = (data) => {
     setEnergy(data.energy)
     setShowCheckin(false)
   }
 
-  const handleStartFocus = (task: ActiveTask) => {
+  const handleStartFocus = (task) => {
     setFocusTask(task)
     setActiveTab("dashboard")
   }
 
-  const handleSessionComplete = useCallback((_minutes: number) => {
+  const handleSessionComplete = useCallback((_minutes) => {
     setSessionsLogged((s) => s + 1)
   }, [])
 

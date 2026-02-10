@@ -19,16 +19,13 @@ export default function Page() {
     )
   }
 
-  // Not signed in: show landing page
   if (!user) {
     return <LandingPage />
   }
 
-  // Signed in but hasn't seen onboarding: show instructions
   if (!user.hasSeenOnboarding) {
     return <Onboarding />
   }
 
-  // Signed in and onboarded: show dashboard
   return <Dashboard />
 }

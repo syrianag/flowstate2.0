@@ -1,7 +1,6 @@
 "use client"
 
 import React from "react"
-
 import { useState } from "react"
 import { X, Zap, Eye, EyeOff } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -9,28 +8,18 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useAuth } from "@/lib/auth-context"
 
-interface AuthModalProps {
-  isOpen: boolean
-  onClose: () => void
-  initialMode?: "signin" | "signup"
-}
-
-export function AuthModal({
-  isOpen,
-  onClose,
-  initialMode = "signup",
-}: AuthModalProps) {
-  const [mode, setMode] = useState<"signin" | "signup">(initialMode)
+export function AuthModal({ isOpen, onClose, initialMode = "signup" }) {
+  const [mode, setMode] = useState(initialMode)
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [showPassword, setShowPassword] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState(null)
   const { signUp, signIn } = useAuth()
 
   if (!isOpen) return null
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
     setError(null)
 
@@ -96,9 +85,7 @@ export function AuthModal({
             <Zap className="h-6 w-6 text-primary-foreground" />
           </div>
           <h2 className="text-xl font-bold text-foreground">
-            {mode === "signup"
-              ? "Create your account"
-              : "Welcome back"}
+            {mode === "signup" ? "Create your account" : "Welcome back"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
             {mode === "signup"

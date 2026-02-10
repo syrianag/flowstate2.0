@@ -3,10 +3,6 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
 
-interface LandingStepsProps {
-  onGetStarted: () => void
-}
-
 const steps = [
   {
     step: "01",
@@ -34,7 +30,7 @@ const steps = [
   },
 ]
 
-export function LandingSteps({ onGetStarted }: LandingStepsProps) {
+export function LandingSteps({ onGetStarted }) {
   return (
     <section id="how-it-works" className="px-6 py-24">
       <div className="mx-auto max-w-4xl">

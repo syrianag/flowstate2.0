@@ -1,5 +1,4 @@
 import React from "react"
-import type { Metadata, Viewport } from "next"
 import { Inter, JetBrains_Mono } from "next/font/google"
 import { AuthProvider } from "@/lib/auth-context"
 
@@ -11,21 +10,17 @@ const _jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
 })
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "FlowState - Burnout-Aware Daily Planner",
   description:
     "An energy-aware daily planner that builds realistic schedules and prevents burnout through capacity gating and smart focus sessions.",
 }
 
-export const viewport: Viewport = {
+export const viewport = {
   themeColor: "#0a0a0a",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="font-sans antialiased">

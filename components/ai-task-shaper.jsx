@@ -6,13 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
-interface GeneratedTask {
-  title: string
-  nextAction: string
-  estimatedTime: string
-}
-
-const sampleBreakdowns: Record<string, GeneratedTask[]> = {
+const sampleBreakdowns = {
   default: [
     {
       title: "Research and gather references",
@@ -40,7 +34,7 @@ const sampleBreakdowns: Record<string, GeneratedTask[]> = {
 export function AITaskShaper() {
   const [input, setInput] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
-  const [breakdown, setBreakdown] = useState<GeneratedTask[]>([])
+  const [breakdown, setBreakdown] = useState([])
   const [hasGenerated, setHasGenerated] = useState(false)
 
   const handleGenerate = () => {

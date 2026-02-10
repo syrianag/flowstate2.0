@@ -5,15 +5,6 @@ import { Sun, Moon, Coffee, Zap, Battery, BatteryLow } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-interface MorningCheckinProps {
-  onComplete: (data: {
-    energy: number
-    sleep: string
-    mood: string
-  }) => void
-  isOpen: boolean
-}
-
 const sleepOptions = [
   { value: "poor", label: "Poor", icon: BatteryLow, hours: "< 5h" },
   { value: "okay", label: "Okay", icon: Battery, hours: "5-6h" },
@@ -28,7 +19,7 @@ const moodOptions = [
   { value: "energized", label: "Energized" },
 ]
 
-export function MorningCheckin({ onComplete, isOpen }: MorningCheckinProps) {
+export function MorningCheckin({ onComplete, isOpen }) {
   const [step, setStep] = useState(0)
   const [energy, setEnergy] = useState(5)
   const [sleep, setSleep] = useState("")

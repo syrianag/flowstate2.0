@@ -105,7 +105,6 @@ export function Onboarding() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-6 py-12">
       <div className="w-full max-w-2xl">
-        {/* Progress indicator */}
         <div className="mb-8 flex items-center justify-center gap-2">
           {steps.map((_, i) => (
             <div
@@ -121,14 +120,12 @@ export function Onboarding() {
           ))}
         </div>
 
-        {/* Welcome message */}
         {currentStep === 0 && user && (
           <p className="mb-4 text-center text-sm text-accent">
             Hey {user.name}, let us show you around.
           </p>
         )}
 
-        {/* Card */}
         <div className="rounded-2xl border border-border bg-card p-8 md:p-10">
           <div className="mb-6 flex items-center gap-4">
             <div
@@ -170,7 +167,6 @@ export function Onboarding() {
           )}
         </div>
 
-        {/* Navigation */}
         <div className="mt-6 flex items-center justify-between">
           <Button
             variant="ghost"
@@ -203,7 +199,6 @@ export function Onboarding() {
           )}
         </div>
 
-        {/* Skip option */}
         {!isLast && (
           <div className="mt-4 text-center">
             <button

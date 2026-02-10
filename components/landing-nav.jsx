@@ -3,12 +3,7 @@
 import { Zap } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-interface LandingNavProps {
-  onSignIn: () => void
-  onSignUp: () => void
-}
-
-export function LandingNav({ onSignIn, onSignUp }: LandingNavProps) {
+export function LandingNav({ onSignIn, onSignUp }) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">

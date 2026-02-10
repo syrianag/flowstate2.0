@@ -3,14 +3,9 @@
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
-interface LandingHeroProps {
-  onGetStarted: () => void
-}
-
-export function LandingHero({ onGetStarted }: LandingHeroProps) {
+export function LandingHero({ onGetStarted }) {
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-20 text-center">
-      {/* Subtle background glow */}
       <div
         className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2"
         style={{
@@ -63,7 +58,6 @@ export function LandingHero({ onGetStarted }: LandingHeroProps) {
         </div>
       </div>
 
-      {/* Stats bar */}
       <div className="relative z-10 mx-auto mt-24 grid w-full max-w-3xl grid-cols-3 divide-x divide-border rounded-xl border border-border bg-card p-6">
         {[
           { value: "73%", label: "Less overcommitment" },

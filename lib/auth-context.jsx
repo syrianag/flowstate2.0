@@ -1,32 +1,11 @@
 "use client"
 
-import {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  type ReactNode,
-} from "react"
+import { createContext, useContext, useState, useEffect } from "react"
 
-interface User {
-  name: string
-  email: string
-  hasSeenOnboarding: boolean
-}
+const AuthContext = createContext(undefined)
 
-interface AuthContextType {
-  user: User | null
-  isLoading: boolean
-  signUp: (name: string, email: string, password: string) => string | null
-  signIn: (email: string, password: string) => string | null
-  signOut: () => void
-  completeOnboarding: () => void
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined)
-
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
@@ -41,9 +20,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setIsLoading(false)
   }, [])
 
-  const signUp = (name: string, email: string, password: string): string | null => {
+  const signUp = (name, email, password) => {
     const users = JSON.parse(localStorage.getItem("flowstate_users") || "[]")
-    if (users.find((u: { email: string }) => u.email === email)) {
+    if (users.find((u) => u.email === email)) {
       return "An account with this email already exists."
     }
     const newUser = { name, email, password, hasSeenOnboarding: false }
@@ -56,11 +35,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return null
   }
 
-  const signIn = (email: string, password: string): string | null => {
+  const signIn = (email, password) => {
     const users = JSON.parse(localStorage.getItem("flowstate_users") || "[]")
     const found = users.find(
-      (u: { email: string; password: string }) =>
-        u.email === email && u.password === password
+      (u) => u.email === email && u.password === password
     )
     if (!found) {
       return "Invalid email or password."
@@ -87,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("flowstate_session", JSON.stringify(updatedUser))
 
     const users = JSON.parse(localStorage.getItem("flowstate_users") || "[]")
-    const idx = users.findIndex((u: { email: string }) => u.email === user.email)
+    const idx = users.findIndex((u) => u.email === user.email)
     if (idx !== -1) {
       users[idx].hasSeenOnboarding = true
       localStorage.setItem("flowstate_users", JSON.stringify(users))

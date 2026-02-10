@@ -10,7 +10,7 @@ import { Zap } from "lucide-react"
 
 export function LandingPage() {
   const [authOpen, setAuthOpen] = useState(false)
-  const [authMode, setAuthMode] = useState<"signin" | "signup">("signup")
+  const [authMode, setAuthMode] = useState("signup")
 
   const openSignUp = () => {
     setAuthMode("signup")
@@ -29,7 +29,6 @@ export function LandingPage() {
       <LandingFeatures />
       <LandingSteps onGetStarted={openSignUp} />
 
-      {/* Footer */}
       <footer className="border-t border-border px-6 py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 md:flex-row md:justify-between">
           <div className="flex items-center gap-2">

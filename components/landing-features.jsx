@@ -1,11 +1,6 @@
 "use client"
 
-import {
-  Gauge,
-  Timer,
-  Brain,
-  BatteryCharging,
-} from "lucide-react"
+import { Gauge, Timer, Brain, BatteryCharging } from "lucide-react"
 
 const features = [
   {

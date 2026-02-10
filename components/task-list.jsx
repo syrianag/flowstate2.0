@@ -13,16 +13,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
-interface Task {
-  id: string
-  title: string
-  nextAction: string
-  estimatedTime: number
-  priority: "high" | "medium" | "low"
-  completed: boolean
-}
-
-const initialTasks: Task[] = [
+const initialTasks = [
   {
     id: "1",
     title: "Write thesis introduction",
@@ -69,27 +60,20 @@ const priorityDots = {
   low: "bg-accent",
 }
 
-interface TaskListProps {
-  remainingCapacity: number
-  onStartFocus: (task: Task) => void
-}
-
-export function TaskList({ remainingCapacity, onStartFocus }: TaskListProps) {
-  const [tasks, setTasks] = useState<Task[]>(initialTasks)
+export function TaskList({ remainingCapacity, onStartFocus }) {
+  const [tasks, setTasks] = useState(initialTasks)
   const [showAddForm, setShowAddForm] = useState(false)
   const [newTitle, setNewTitle] = useState("")
   const [newAction, setNewAction] = useState("")
   const [newTime, setNewTime] = useState("")
-  const [newPriority, setNewPriority] = useState<"high" | "medium" | "low">(
-    "medium"
-  )
+  const [newPriority, setNewPriority] = useState("medium")
 
   const totalPlanned = tasks
     .filter((t) => !t.completed)
     .reduce((acc, t) => acc + t.estimatedTime, 0)
   const isOverCapacity = totalPlanned > remainingCapacity
 
-  const toggleComplete = (id: string) => {
+  const toggleComplete = (id) => {
     setTasks((prev) =>
       prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
     )
@@ -97,7 +81,7 @@ export function TaskList({ remainingCapacity, onStartFocus }: TaskListProps) {
 
   const addTask = () => {
     if (!newTitle.trim() || !newAction.trim()) return
-    const newTask: Task = {
+    const newTask = {
       id: Date.now().toString(),
       title: newTitle,
       nextAction: newAction,
@@ -117,7 +101,7 @@ export function TaskList({ remainingCapacity, onStartFocus }: TaskListProps) {
       <div className="flex items-center justify-between border-b border-border px-6 py-4">
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            Today&apos;s Tasks
+            {"Today's Tasks"}
           </h3>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {tasks.filter((t) => t.completed).length} of {tasks.length}{" "}
@@ -166,7 +150,7 @@ export function TaskList({ remainingCapacity, onStartFocus }: TaskListProps) {
                 className="w-28 border-border bg-card text-foreground placeholder:text-muted-foreground"
               />
               <div className="flex gap-1.5">
-                {(["high", "medium", "low"] as const).map((p) => (
+                {["high", "medium", "low"].map((p) => (
                   <button
                     key={p}
                     type="button"

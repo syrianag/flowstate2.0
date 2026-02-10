@@ -23,12 +23,7 @@ const navItems = [
   { icon: Settings, label: "Settings", id: "settings" },
 ]
 
-interface AppSidebarProps {
-  activeTab: string
-  onTabChange: (tab: string) => void
-}
-
-export function AppSidebar({ activeTab, onTabChange }: AppSidebarProps) {
+export function AppSidebar({ activeTab, onTabChange }) {
   const [collapsed, setCollapsed] = useState(false)
 
   return (
